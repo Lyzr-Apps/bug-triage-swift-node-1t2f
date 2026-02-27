@@ -1,0 +1,76 @@
+{
+  "agent_name": "Triage Coordinator",
+  "agent_id": "69a1f40423280dbe33411545",
+  "description": "Orchestrates issue fetching and severity/assignment analysis, aggregates final triage results for display",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "triaged_issues": [
+      {
+        "issue_number": "number",
+        "title": "string",
+        "severity": "string",
+        "component": "string",
+        "assigned_to": "string",
+        "reporter": "string",
+        "rationale": "string",
+        "labels": [
+          "string"
+        ],
+        "created_at": "string",
+        "status": "string"
+      }
+    ],
+    "summary": {
+      "total_issues": "number",
+      "critical_count": "number",
+      "high_count": "number",
+      "medium_count": "number",
+      "low_count": "number",
+      "triage_timestamp": "string"
+    },
+    "immediate_attention": [
+      {
+        "issue_number": "number",
+        "title": "string",
+        "severity": "string",
+        "assigned_to": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "triaged_issues": [
+      {
+        "issue_number": 0,
+        "title": "sample string",
+        "severity": "sample string",
+        "component": "sample string",
+        "assigned_to": "sample string",
+        "reporter": "sample string",
+        "rationale": "sample string",
+        "labels": [
+          "sample string"
+        ],
+        "created_at": "sample string",
+        "status": "sample string"
+      }
+    ],
+    "summary": {
+      "total_issues": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "medium_count": 0,
+      "low_count": 0,
+      "triage_timestamp": "sample string"
+    },
+    "immediate_attention": [
+      {
+        "issue_number": 0,
+        "title": "sample string",
+        "severity": "sample string",
+        "assigned_to": "sample string"
+      }
+    ]
+  }
+}

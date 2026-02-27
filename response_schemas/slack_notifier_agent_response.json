@@ -1,0 +1,22 @@
+{
+  "agent_name": "Slack Notifier Agent",
+  "agent_id": "69a1f42200dc36bcc425ad21",
+  "description": "Posts formatted triage summary to a specified Slack channel after user reviews and approves the triage results",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "success": "boolean",
+    "channel": "string",
+    "message_preview": "string",
+    "timestamp": "string",
+    "issues_posted": "number"
+  },
+  "example_response": {
+    "success": false,
+    "channel": "sample string",
+    "message_preview": "sample string",
+    "timestamp": "sample string",
+    "issues_posted": 0
+  }
+}

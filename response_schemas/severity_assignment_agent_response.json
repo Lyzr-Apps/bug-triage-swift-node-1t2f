@@ -1,0 +1,48 @@
+{
+  "agent_name": "Severity & Assignment Agent",
+  "agent_id": "69a1f3daff9f5d1338ea17cf",
+  "description": "Categorizes each issue by severity (Critical/High/Medium/Low) based on user impact criteria, and auto-assigns to team member by component expertise mapping",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "triaged_issues": [
+      {
+        "issue_number": "number",
+        "title": "string",
+        "severity": "string",
+        "component": "string",
+        "assigned_to": "string",
+        "rationale": "string",
+        "status": "string"
+      }
+    ],
+    "summary": {
+      "total_triaged": "number",
+      "critical_count": "number",
+      "high_count": "number",
+      "medium_count": "number",
+      "low_count": "number"
+    }
+  },
+  "example_response": {
+    "triaged_issues": [
+      {
+        "issue_number": 0,
+        "title": "sample string",
+        "severity": "sample string",
+        "component": "sample string",
+        "assigned_to": "sample string",
+        "rationale": "sample string",
+        "status": "sample string"
+      }
+    ],
+    "summary": {
+      "total_triaged": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "medium_count": 0,
+      "low_count": 0
+    }
+  }
+}

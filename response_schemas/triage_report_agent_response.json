@@ -1,0 +1,68 @@
+{
+  "agent_name": "Triage Report Agent",
+  "agent_id": "69a1f422ebc206737aa09752",
+  "description": "Generates comprehensive triage reports including severity distribution, assignment breakdown, resolution status, and trends over time",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "generated_at": "string",
+    "executive_summary": "string",
+    "severity_distribution": [
+      {
+        "severity": "string",
+        "count": "number",
+        "percentage": "number"
+      }
+    ],
+    "assignment_workload": [
+      {
+        "assignee": "string",
+        "issue_count": "number",
+        "critical_count": "number",
+        "high_count": "number"
+      }
+    ],
+    "component_analysis": [
+      {
+        "component": "string",
+        "issue_count": "number",
+        "top_severity": "string"
+      }
+    ],
+    "recommendations": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "report_title": "sample string",
+    "generated_at": "sample string",
+    "executive_summary": "sample string",
+    "severity_distribution": [
+      {
+        "severity": "sample string",
+        "count": 0,
+        "percentage": 0
+      }
+    ],
+    "assignment_workload": [
+      {
+        "assignee": "sample string",
+        "issue_count": 0,
+        "critical_count": 0,
+        "high_count": 0
+      }
+    ],
+    "component_analysis": [
+      {
+        "component": "sample string",
+        "issue_count": 0,
+        "top_severity": "sample string"
+      }
+    ],
+    "recommendations": [
+      "sample string"
+    ]
+  }
+}

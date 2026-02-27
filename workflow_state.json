@@ -1,0 +1,61 @@
+{
+  "agents": {
+    "issue_analysis_agent": {
+      "agent_id": "69a1f3eea88179f302efa066",
+      "name": "Issue Analysis Agent",
+      "type": "sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_CREATE_AN_ISSUE_COMMENT", "GITHUB_ADD_LABELS_TO_AN_ISSUE", "GITHUB_ADD_ASSIGNEES_TO_AN_ISSUE"],
+      "response_schema_file": "response_schemas/issue_analysis_agent_response.json"
+    },
+    "severity_assignment_agent": {
+      "agent_id": "69a1f3daff9f5d1338ea17cf",
+      "name": "Severity & Assignment Agent",
+      "type": "sub_agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "tools": [],
+      "response_schema_file": "response_schemas/severity_assignment_agent_response.json"
+    },
+    "triage_coordinator": {
+      "agent_id": "69a1f40423280dbe33411545",
+      "name": "Triage Coordinator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [],
+      "managed_agents": [
+        "69a1f3eea88179f302efa066",
+        "69a1f3daff9f5d1338ea17cf"
+      ],
+      "response_schema_file": "response_schemas/triage_coordinator_response.json"
+    },
+    "slack_notifier_agent": {
+      "agent_id": "69a1f42200dc36bcc425ad21",
+      "name": "Slack Notifier Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["SLACK_CHAT_POST_MESSAGE", "SLACK_LIST_ALL_CHANNELS"],
+      "response_schema_file": "response_schemas/slack_notifier_agent_response.json"
+    },
+    "triage_report_agent": {
+      "agent_id": "69a1f422ebc206737aa09752",
+      "name": "Triage Report Agent",
+      "type": "independent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "tools": [],
+      "response_schema_file": "response_schemas/triage_report_agent_response.json"
+    }
+  },
+  "workflow_metadata": {
+    "total_agents": 5,
+    "manager_agents": 1,
+    "sub_agents": 2,
+    "independent_agents": 2,
+    "integrations": ["github", "slack"],
+    "created_at": "2026-02-27"
+  }
+}

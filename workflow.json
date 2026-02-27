@@ -1,0 +1,114 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Bug Report Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "triage_coordinator",
+        "type": "Agent",
+        "label": "Triage Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "69a1f40423280dbe33411545",
+        "config": {
+          "name": "Triage Coordinator",
+          "description": "Orchestrates issue fetching and severity/assignment analysis, aggregates final triage results for display",
+          "role": "Bug Triage Manager and Coordinator",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "is_manager": true,
+          "managed_agents": [
+            "69a1f3eea88179f302efa066",
+            "69a1f3daff9f5d1338ea17cf"
+          ]
+        }
+      },
+      {
+        "id": "issue_analysis",
+        "type": "Agent",
+        "label": "Issue Analysis Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a1f3eea88179f302efa066",
+        "config": {
+          "name": "Issue Analysis Agent",
+          "description": "Fetches open GitHub issues, extracts metadata (labels, reporter, description, component area), and parses bug context",
+          "role": "GitHub Issue Analyzer",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "tools": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_CREATE_AN_ISSUE_COMMENT", "GITHUB_ADD_LABELS_TO_AN_ISSUE", "GITHUB_ADD_ASSIGNEES_TO_AN_ISSUE"]
+        }
+      },
+      {
+        "id": "severity_assignment",
+        "type": "Agent",
+        "label": "Severity & Assignment Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a1f3daff9f5d1338ea17cf",
+        "config": {
+          "name": "Severity & Assignment Agent",
+          "description": "Categorizes each issue by severity (Critical/High/Medium/Low) based on user impact criteria, and auto-assigns to team member by component expertise mapping",
+          "role": "Bug Severity Classifier and Team Assigner",
+          "provider": "anthropic",
+          "model": "claude-sonnet-4-5",
+          "temperature": 0.3,
+          "top_p": 1
+        }
+      },
+      {
+        "id": "slack_notifier",
+        "type": "Agent",
+        "label": "Slack Notifier Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a1f42200dc36bcc425ad21",
+        "config": {
+          "name": "Slack Notifier Agent",
+          "description": "Posts formatted triage summary to a specified Slack channel after user reviews and approves the triage results",
+          "role": "Slack Communication Specialist",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "tools": ["SLACK_CHAT_POST_MESSAGE", "SLACK_LIST_ALL_CHANNELS"]
+        }
+      },
+      {
+        "id": "triage_report",
+        "type": "Agent",
+        "label": "Triage Report Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a1f422ebc206737aa09752",
+        "config": {
+          "name": "Triage Report Agent",
+          "description": "Generates comprehensive triage reports including severity distribution, assignment breakdown, resolution status, and trends over time",
+          "role": "Triage Analytics and Reporting Specialist",
+          "provider": "anthropic",
+          "model": "claude-sonnet-4-5",
+          "temperature": 0.3,
+          "top_p": 1
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Triage Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "triage_coordinator" },
+      { "source": "triage_coordinator", "target": "issue_analysis" },
+      { "source": "triage_coordinator", "target": "severity_assignment" },
+      { "source": "triage_coordinator", "target": "slack_notifier" },
+      { "source": "slack_notifier", "target": "triage_report" },
+      { "source": "triage_coordinator", "target": "output_node" },
+      { "source": "triage_report", "target": "output_node" }
+    ]
+  }
+}

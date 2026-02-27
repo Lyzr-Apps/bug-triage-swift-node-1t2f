@@ -1,0 +1,42 @@
+{
+  "agent_name": "Issue Analysis Agent",
+  "agent_id": "69a1f3eea88179f302efa066",
+  "description": "Fetches open GitHub issues, extracts metadata (labels, reporter, description, component area), and parses bug context",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "issues": [
+      {
+        "issue_number": "number",
+        "title": "string",
+        "reporter": "string",
+        "labels": ["string"],
+        "description": "string",
+        "component": "string",
+        "created_at": "string",
+        "comment_count": "number",
+        "severity_indicators": "string"
+      }
+    ],
+    "total_count": "number",
+    "repository": "string"
+  },
+  "example_response": {
+    "issues": [
+      {
+        "issue_number": 0,
+        "title": "sample string",
+        "reporter": "sample string",
+        "labels": ["sample string"],
+        "description": "sample string",
+        "component": "sample string",
+        "created_at": "sample string",
+        "comment_count": 0,
+        "severity_indicators": "sample string"
+      }
+    ],
+    "total_count": 0,
+    "repository": "sample string"
+  }
+}
